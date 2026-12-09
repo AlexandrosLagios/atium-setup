@@ -5,6 +5,12 @@
 - Do not add unnecessary comments to the code.
 - Always follow the project conventions.
 
+## Corrections
+
+When I correct a decision, name the rule, memory or skill that produced it, and
+propose the edit to that source in the same reply. Fix the source, not only the
+instance.
+
 ## Worktrees
 
 Always pass a meaningful conventional-commit `name` to `EnterWorktree`, derived
@@ -88,6 +94,11 @@ files, and doc fixes. Route by size:
 The default failure mode is to reach for spike, writing-plans, or
 subagent-driven-development on small work. Prefer a domain skill or a direct
 edit, and use native CI and `/code-review` as the downstream gate.
+
+Size the PR count the same way. One coherent deliverable is one PR, including
+its frontend and any fix it depends on. Each extra PR needs a named reason: the
+piece ships or reverts on its own, or the deliverable is over about 500 lines
+of product code.
 
 ## Execution: subagent-driven-development against Workflow
 
