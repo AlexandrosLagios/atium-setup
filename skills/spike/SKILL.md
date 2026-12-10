@@ -96,14 +96,26 @@ Revise a section that the user rejects. Append the approved design to the
 document as a **Design** section. The approval of the design also approves the
 document.
 
-Do not invoke `writing-plans` before the approval. After the approval, invoke
-`writing-plans` with the document path, unless the workflow-altitude rule skips
-the plan for the tier.
+Do not invoke `writing-plans` before the approval. After the approval, publish
+the document when the Publish step applies. Then invoke `writing-plans` with the
+document path, unless the workflow-altitude rule skips the plan for the tier.
+Do not offer to implement before the Publish step is complete.
 
 ## Publish
 
 When the argument or the user names a Notion parent, create a page under it
 with the same sections. Write that page under `write-notion-content`.
+
+When the spike starts from a Notion item that has a template, such as a roadmap
+item, publish the approved design onto that item:
+
+1. Fill the template sections of the item. Keep the existing text of the item.
+2. Create a child page under the item that holds the findings, the decisions,
+   the approaches, and the design.
+3. Link the child page from the item.
+4. Ask the user whether to implement, and wait for the answer.
+
+Write both pages under `write-notion-content`.
 
 ## Close
 
