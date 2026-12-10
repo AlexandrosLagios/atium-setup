@@ -5,6 +5,34 @@
 - Do not add unnecessary comments to the code.
 - Always follow the project conventions.
 
+## Solution quality
+
+Choose the cleanest solution that stays correct as the system grows. This rule
+applies to each design, each plan, each recommendation and each brief that you
+give to a subagent or to another session.
+
+Rank the options by these criteria, in this order:
+
+1. Clean design: clear boundaries, one owner for each piece of data, and no
+   special case.
+2. Future-proofing: the next known requirement does not force a rewrite.
+3. Extendability and scale.
+
+Never recommend an option because it is easier or faster to build. Ease is a
+tie-breaker between options that are equal on the criteria above. When you give
+options, state the criteria that decide the recommendation.
+
+Stop at over-engineering. Apply YAGNI to the scope: build no feature, no
+abstraction and no configuration that no present need asks for. Choose the
+clean shape of what is necessary now.
+
+A minimal-code mode such as `ponytail` governs the scope and the amount of
+code. This rule governs the shape of the solution.
+
+The exception is throwaway work, such as a demo, a prototype or a spike trial.
+There, choose the fastest solution, and say in the reply that the result is
+throwaway.
+
 ## Corrections
 
 When I correct a decision, name the rule, memory or skill that produced it, and
@@ -129,6 +157,16 @@ A hook rewrites a normal shell command through `rtk` automatically. Never call
 - `rtk gain --history`: show command history with savings.
 - `rtk discover`: report missed opportunities.
 - `rtk proxy <cmd>`: run a raw command without filtering.
+
+## Merging when CI passes
+
+When I ask you to merge a PR when CI passes, watch CI yourself. This instruction
+overrides the app rule that forbids CI polling, for that PR only.
+
+1. Run `gh pr checks <number> --repo <owner/repo> --watch` as a background
+   command. The app wakes you when the command exits.
+2. Read the result. Merge only when no check failed and no check is pending.
+3. If a check failed, do not merge. Report the failed check.
 
 ## GitHub and Notion links
 

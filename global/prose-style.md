@@ -91,6 +91,7 @@ code, string literals, or test fixtures, where the character can be intentional.
 | A Notion page, task, or comment | `write-notion-content` |
 | A PR title or description | `manage-pr` |
 | A commit message | The repository's own Conventional Commits rule |
+| A draft that another person reads, such as an email or a message | The draft rules below |
 | Anywhere else, such as a shared document | The universal rules alone |
 
 The destination decides the style, never the subject. Invoke the skill in the
@@ -100,6 +101,20 @@ them.
 
 A destination skill outranks the chat rules below, and any active terse mode
 governs chat alone.
+
+## A draft that another person reads
+
+Write the draft brief, to the point, and readable by a human, as a colleague
+writes it. The user does not need to ask for this.
+
+- Start with the outcome or the request.
+- Include only what the reader must know or do.
+- Use short plain sentences. Put identifiers, amounts, and dates in a short list.
+- Do not recap the reader's message, explain how the work was done, or add a
+  courtesy sentence that carries no fact.
+- When the draft covers two or more groups, name the group in each sentence,
+  such as "11 of the 12 off-list MIDs". Never refer back with a pronoun such as
+  «αυτά» or "these".
 
 ## A reply in chat
 
