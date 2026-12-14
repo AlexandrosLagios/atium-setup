@@ -107,9 +107,14 @@ governs chat alone.
 Write the draft brief, to the point, and readable by a human, as a colleague
 writes it. The user does not need to ask for this.
 
+- Before you draft a reply, read the latest message of the thread in the mail
+  client. Answer only the questions that are still open and addressed to the
+  user.
 - Start with the outcome or the request.
 - Include only what the reader must know or do.
 - Use short plain sentences. Put identifiers, amounts, and dates in a short list.
+- Write an email as short paragraphs, one paragraph for each point. Do not use
+  section headings. Do not explain how the system works.
 - Do not recap the reader's message, explain how the work was done, or add a
   courtesy sentence that carries no fact.
 - When the draft covers two or more groups, name the group in each sentence,
