@@ -27,12 +27,15 @@ Execution loop for driving an existing PR's outstanding feedback to green: gathe
 
 3. **Gather feedback from both sources.**
    - Unresolved review threads only (`gh pr view --json reviews` / `gh api .../comments`). Skip resolved threads, approvals, and praise.
+   - Read the resolved threads on the same lines as history. They are not work items, but step 4 compares each new comment with them.
    - Failing checks: `gh pr checks`, then `gh run view <id> --log-failed` for the relevant logs.
    - Present a **consolidated plan** up front listing everything that needs addressing before touching code.
 
 4. **Classify each item.**
    - Review comment → **fix**, **refute**, or **route to the user**.
-     - **Fix** it only when you are certain: the comment names a specific defect, exactly one correct fix exists, and that fix stays inside this PR's diff.
+     - **Fix** it only when you are certain: the comment names a specific defect, exactly one correct fix exists, and that fix stays inside this PR's diff. Two checks come before every fix:
+       - **The state can occur.** Name the code that sends the input the comment describes, with its file and line, or a captured payload. For an API answer, read the server code or a real response. When nothing sends that input, add no branch for it: refute or route. Keep a guard against a crash, data loss, or a security hole at a trust boundary.
+       - **The fix does not undo an earlier thread.** When an earlier thread on this PR asked for the current behavior, route both links to the user.
      - **Refute** it when the comment makes a factual claim and you disproved that claim with evidence a reader can check. See [Refuting a review comment](#refuting-a-review-comment). No code changes.
      - **Route** everything else to the user: a question, a design opinion, a fix with more than one defensible shape, one that changes a shared contract, or one that touches code owned by another PR. **When in doubt, ask.** A wrong fix pushed under a reviewer's comment is worse than a thread left open: it looks addressed, so nobody re-reads it.
    - CI failure → **related / unclear** (treat unclear as related → fix in code) vs **unrelated, high confidence** (flake, infra, base-branch breakage you are sure this diff cannot have caused).
@@ -88,6 +91,7 @@ Pause and surface in chat (do not act on the PR) when:
 - The fix would reach beyond this PR: a shared contract, another PR's files, or a policy that applies repo-wide.
 - An unrelated CI failure persists after a merge-back.
 - Verification fails and the fix is not obvious.
+- A third round of comments arrives on the same function. Stop the patches. Give the user the history of that function in three lines and one decision, which is often to delete the disputed code.
 
 **When no human is present**, on a scheduled, unattended, or background run, "route to the user" means leave the thread untouched and report it in the run's output. Never lower the certainty bar because nobody is there to answer. An unattended run is a reason to ask *less* of your own judgment, not more.
 
@@ -100,6 +104,9 @@ A refutation is the one reply an unattended run may post, under the same evidenc
 | Specific defect, exactly one correct fix, inside this PR | Fix in code, reply on thread alongside the push |
 | Factual claim you disproved, evidence a reader can check | Reply with the evidence, change no code, do not resolve |
 | Refutation of a human reviewer | Reply only on a rule citation or a command output; else route |
+| Defect in a state that nothing can send | Add no branch; refute or route |
+| Comment asks to undo what an earlier thread asked for | Route to the user with both links |
+| Third round of comments on the same function | Stop; give the user the history and one decision |
 | Question, judgment call, or two defensible fixes | Route to the user; leave the thread untouched, no PR comment |
 | Fix would touch a shared contract or another PR's files | Route to the user, even if the defect is real |
 | CI failure, related/unclear | Diagnose and fix in code |
@@ -112,6 +119,7 @@ A refutation is the one reply an unattended run may post, under the same evidenc
 ## Common mistakes
 
 - **Guessing at a fix to clear the thread.** A reviewer sounding confident is not the same as the fix being obvious. If two shapes are defensible, that is an ask, not a coin flip.
+- **Fixing a state that cannot occur.** A comment can describe a real branch in the code and an input that no caller or server sends. Each such fix adds a branch, and the next round reviews that branch.
 - **Lowering the bar because nobody is watching.** An unattended run has fewer people to catch a bad guess, not more permission to make one.
 - **Replying with nothing behind it.** A reply on the PR carries either a code change or verifiable evidence. "Good catch, I will look at this" and a claim of work you did not do stay banned.
 - **Posting a refutation you did not verify.** Run the command, open the cited line, count the occurrences. A citation from memory is a guess.
