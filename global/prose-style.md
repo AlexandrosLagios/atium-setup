@@ -115,6 +115,8 @@ writes it. The user does not need to ask for this.
 - Start with the outcome or the request.
 - Include only what the reader must know or do.
 - Use short plain sentences. Put identifiers, amounts, and dates in a short list.
+- Name a file, a ticket, or a record by its exact identifier. Never refer to
+  it by a date or a shorthand of your own, such as "the 29/12 file".
 - Write an email as short paragraphs, one paragraph for each point. Do not use
   section headings. A bold label above the open items, such as
   "Εκκρεμότητες", is allowed. Do not explain how the system works.
