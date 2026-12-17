@@ -123,6 +123,11 @@ The default failure mode is to reach for spike, writing-plans, or
 subagent-driven-development on small work. Prefer a domain skill or a direct
 edit, and use native CI and `/code-review` as the downstream gate.
 
+When the Skill tool refuses `/simplify` because the skill is user-invocable
+only, run its four angles (reuse, simplification, efficiency, and altitude) as
+parallel subagents on the diff yourself. Then apply the fixes. Never report
+`/simplify` as not run.
+
 Size the PR count the same way. One coherent deliverable is one PR, including
 its frontend and any fix it depends on. Each extra PR needs a named reason: the
 piece ships or reverts on its own, or the deliverable is over about 500 lines
