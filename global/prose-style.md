@@ -110,11 +110,14 @@ writes it. The user does not need to ask for this.
 - Before you draft a reply, read the latest message of the thread in the mail
   client. Answer only the questions that are still open and addressed to the
   user.
+- Leave out a point that an earlier message in the thread already answered,
+  even when a ticket or a document lists it again.
 - Start with the outcome or the request.
 - Include only what the reader must know or do.
 - Use short plain sentences. Put identifiers, amounts, and dates in a short list.
 - Write an email as short paragraphs, one paragraph for each point. Do not use
-  section headings. Do not explain how the system works.
+  section headings. A bold label above the open items, such as
+  "Εκκρεμότητες", is allowed. Do not explain how the system works.
 - Do not recap the reader's message, explain how the work was done, or add a
   courtesy sentence that carries no fact.
 - When the draft covers two or more groups, name the group in each sentence,
